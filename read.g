@@ -5,7 +5,7 @@ ReadPackage( "liealgdb", "gap/liealgdb.gi" );
 ReadPackage( "liealgdb", "gap/slac/slac.gi" );
 
 #Nilpotent
-ReadPackage( "liealgdb", "gap/nilpotent/nilpotent.gi" );  
+ReadPackage( "liealgdb", "gap/nilpotent/nilpotent.gi" );
 
 #Non-solvable
 ReadPackage( "liealgdb", "gap/nonsolv/nonsolv.gi" );

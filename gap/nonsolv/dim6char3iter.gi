@@ -1,6 +1,6 @@
 InstallGlobalFunction( LieAlgDBParListIteratorDimension6Characteristic3,
         function( F, dim, param )
-    
+
     return Objectify( NewType( IteratorsFamily,
                    IsIterator and IsMutable
                    and IsLieAlgDBParListIteratorDimension6Characteristic3CompRep ),
@@ -17,27 +17,27 @@ InstallMethod( IsDoneIterator,
     return iter!.param = "done";
 end );
 
-InstallMethod( NextIterator, 
+InstallMethod( NextIterator,
         "for LieAlgDBParListIterators",
         [ IsMutable and IsIterator and IsLieAlgDBParListIteratorDimension6Characteristic3CompRep ],
         0,
         function( iter )
     local x, F, eF, oldpar, z, list1, list2, list3, pos;
-    
+
     if IsDoneIterator( iter ) then
         Error( "this iterator is exhausted" );
     fi;
-    
+
     iter!.counter := iter!.counter + 1;
     oldpar := ShallowCopy( iter!.param );
     F := iter!.field;
     eF := Enumerator( F );
-    
+
     list1 := [[6,1],[6,2],[6,3,1],[6,3,2]];
     list2 := [[6,3,4,Zero(F)],[6,3,4,Z(Size(F))],[6,3,4,One(F)],
               [6,4],[6,5],[6,6],[6,7]];
     list3 := [[6,9],[6,10],[6,11,0],[6,11,1],[6,12],[6,13], "done" ];
-    
+
     if iter!.param in list1 then
         pos := Position( list1, iter!.param );
         if pos <= 3 then
@@ -72,7 +72,7 @@ InstallMethod( NextIterator,
         pos := Position( list3, iter!.param );
         iter!.param := list3[pos+1];
   fi;
-  
+
   return oldpar;
 end );
 
