@@ -70,5 +70,14 @@ true
 gap> NrNilpotentLieAlgebras(F, 6) = Number(AllNilpotentLieAlgebras(F, 6));
 true
 
+# a direct sum of two non-abelian ideals of dimension 2
+gap> T := EmptySCTable( 4, Zero(GF(2)), "antisymmetric" );;
+gap> SetEntrySCTable( T, 1, 2, [ Z(2)^0, 2 ] );
+gap> SetEntrySCTable( T, 1, 4, [ Z(2)^0, 4 ] );
+gap> SetEntrySCTable( T, 3, 4, [ Z(2)^0, 4 ] );
+gap> L := LieAlgebraByStructureConstants( GF(2), T );;
+gap> LieAlgebraIdentification( L ).name;
+"L4_8( GF(2) )"
+
 #
 gap> STOP_TEST("misc.tst");
