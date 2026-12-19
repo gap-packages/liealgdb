@@ -1,18 +1,18 @@
 #############################################################################
 ##
-#W  nilpotent.gi       Small nilpotent Lie algebras        Csaba Schneider 
+#W  nilpotent.gi       Small nilpotent Lie algebras        Csaba Schneider
 ##
-#W  This file contains some functions to access the classifications 
+#W  This file contains some functions to access the classifications
 #W  of small-dimensional nilpotent Lie algebras over small fields.
 ##
 
-InstallMethod( NrNilpotentLieAlgebras, 
+InstallMethod( NrNilpotentLieAlgebras,
         "for a finite field and a positive integer",
         true,
-        [ IsField and IsFinite,  IsPosInt ], 
+        [ IsField and IsFinite,  IsPosInt ],
         0,
         function( F, dim )
-    
+
     if dim = 1 then
         return 1;
     elif dim = 2 then
@@ -40,31 +40,31 @@ InstallMethod( NrNilpotentLieAlgebras,
     else
         Error( "The number of nilpotent Lie algebras is not known for these parameters" );
     fi;
-    
+
 end );
-         
+
 #############################################################################
 ##
 #F  AllNilpotentLieAlgebras( F, dim )
 ##
 
- 
-InstallMethod( AllNilpotentLieAlgebras, 
+
+InstallMethod( AllNilpotentLieAlgebras,
         "for a finite field and a positive integer",
         true,
-        [ IsField and IsFinite,  IsPosInt ], 
+        [ IsField and IsFinite,  IsPosInt ],
         0,
         function( F, dim )
-    local parlist, no, l, ex, xi, p, R, fam;    
+    local parlist, no, l, ex, xi, p, R, fam;
 
-     
-    if dim = 1 then 
+
+    if dim = 1 then
         parlist := [[1,1]];
     elif dim = 2 then
         parlist := [[2,1]];
-    elif dim = 3 then 
+    elif dim = 3 then
         parlist := [[3,1],[3,2]];
-    elif dim = 4 then 
+    elif dim = 4 then
         parlist := [[4,1],[4,2],[4,3]];
     elif dim = 5 then
         parlist := List( [1..9], x-> [5,x] );
@@ -74,16 +74,16 @@ InstallMethod( AllNilpotentLieAlgebras,
         for no in [1..28] do
             if no in [ 19, 21 ] then
                 Add( parlist, [6,no,One(F)] );
-                Add( parlist, [6,no,p] );  
+                Add( parlist, [6,no,p] );
             elif no in [ 22, 24 ] then
                 Add( parlist, [6,no,0] );
                 Add( parlist, [6,no,One(F)] );
-                Add( parlist, [6,no,p] );                   
+                Add( parlist, [6,no,p] );
             else
                 Add( parlist, [6,no] );
             fi;
         od;
-     elif dim = 6 and Characteristic( F ) = 2 then        
+     elif dim = 6 and Characteristic( F ) = 2 then
         parlist:= [ ];
         ex:= First( [0..( Size( F )-1 )],i->Trace( F,PrimitiveElement( F )^i )= One( F ) );
         xi:= PrimitiveElement( F )^ex;
@@ -96,7 +96,7 @@ InstallMethod( AllNilpotentLieAlgebras,
                 Add( parlist, [6,no,0] );
             elif no in [ 35, 36 ] then
                 Add( parlist, [6,no,0] );
-                Add( parlist, [6,no,xi] );  
+                Add( parlist, [6,no,xi] );
             else
                 Add( parlist, [6,no] );
             fi;
@@ -113,7 +113,7 @@ InstallMethod( AllNilpotentLieAlgebras,
             ReadPackage( "liealgdb", "gap/nilpotent/nilpotent_data82.gi" );
         fi;
         parlist := _liealgdb_nilpotent_d8f2;
-    elif [Size( F ), dim ] = [ 2, 9 ] then 
+    elif [Size( F ), dim ] = [ 2, 9 ] then
         if Length(_liealgdb_nilpotent_d9f2) = 0 then
             UnbindGlobal( "_liealgdb_nilpotent_d9f2" );
             ReadPackage( "liealgdb", "gap/nilpotent/nilpotent_data92.gi" );
@@ -134,20 +134,20 @@ InstallMethod( AllNilpotentLieAlgebras,
     else
         Error( "The list of nilpotent Lie algebras is not available for these parameters." );
     fi;
-    
+
     R := rec( field := F,
               dim := dim,
               type := "Nilpotent",
               parlist := parlist );
     fam := NewFamily( IsLieAlgDBCollection_Nilpotent );
     R := Objectify( NewType( fam, IsLieAlgDBCollection_Nilpotent ), R );
-    
+
     return R;
 end );
 
 BindGlobal( "ReadStringToNilpotentLieAlgebra", function( string, p, dim )
     local digits, d, sum, i, coeffs, no_coeffs, T, pos, a, b, scentry, r, q, L;
-    
+
     digits := ['0','1','2','3','4','5','6','7','8','9',
                'a','b','c','d','e','f','g','h','i','j',
                'k','l','m','n','o','p','q','r','s','t',
@@ -155,23 +155,23 @@ BindGlobal( "ReadStringToNilpotentLieAlgebra", function( string, p, dim )
                'E','F','G','H','I','J','K','L','M','N',
                'O','P','Q','R','S','T','U','V','W','X',
                'Y','Z'];
-    
+
     d := 62^(Length( string ) - 1 );
     sum := 0;
     for i in string do
         sum := sum + (Position( digits, i )-1)*d;
         d := d/62;
     od;
-    
+
     #Print( "number is ", sum, "\n" );
-    
+
     d := 1;
     while d*p <= sum do
         d := d*p;
     od;
-    
+
     coeffs := [];
-    
+
     repeat
         q := QuoInt( sum, d );
         r := sum - q*d;
@@ -179,17 +179,17 @@ BindGlobal( "ReadStringToNilpotentLieAlgebra", function( string, p, dim )
         sum := sum - q*d;
         d := d/p;
     until d = 1/p;
-    
+
     no_coeffs := Sum( Combinations( [1..dim], 2 ), x->(dim-x[2]));
-    coeffs := Concatenation( List( [1..no_coeffs-Length( coeffs )], 
+    coeffs := Concatenation( List( [1..no_coeffs-Length( coeffs )],
                       x->0 ), coeffs );
-    
+
     #Print( "Coeff list is: ", coeffs, "\n" );
-    
+
     T := EmptySCTable( dim, Zero( GF( p )), "antisymmetric" );
-    
+
     pos := 1;
-    
+
     for a in Reversed([1..dim-1]) do
         for b in Reversed([a+1..dim]) do
             scentry := [];
@@ -201,22 +201,22 @@ BindGlobal( "ReadStringToNilpotentLieAlgebra", function( string, p, dim )
             #Print( b, " ", a, ": ", scentry, "\n" );
         od;
     od;
-    
+
     L := LieAlgebraByStructureConstants( GF(p), T );
     L!.arg := string;
     Setter( IsLieNilpotent )( L, true );
     return L;
 end );
 
-    
+
 InstallMethod(  Enumerator,
         "method for LieAlgDBCollections",
         [ IsLieAlgDBCollection_Nilpotent ],
         function( R )
-    
-    return EnumeratorByFunctions( NewFamily( 
-                   CategoryCollections( IsLieAlgebra )), 
-                   rec( 
+
+    return EnumeratorByFunctions( NewFamily(
+                   CategoryCollections( IsLieAlgebra )),
+                   rec(
                         ElementNumber := function( e, n )
         local par;
         par := R!.parlist[n];
@@ -227,7 +227,7 @@ InstallMethod(  Enumerator,
         else
             return NilpotentLieAlgebra( R!.field, par );
         fi;
-    end, 
+    end,
       NumberElement := function( e, x )
         return Position( R!.parlist, x!.arg );
     end,

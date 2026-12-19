@@ -1,4 +1,1 @@
 DeclareCategory( "IsLieAlgDBCollection", CategoryCollections( IsLieAlgebra ));
-
-
-
