@@ -70,5 +70,13 @@ true
 gap> NrNilpotentLieAlgebras(F, 6) = Number(AllNilpotentLieAlgebras(F, 6));
 true
 
+# structure constants outside the prime field
+gap> T := EmptySCTable( 4, Zero(GF(4)), "antisymmetric" );;
+gap> SetEntrySCTable( T, 1, 2, [ Z(4)^2, 1 ] );
+gap> SetEntrySCTable( T, 3, 4, [ Z(2)^0, 4 ] );
+gap> L := LieAlgebraByStructureConstants( GF(4), T );;
+gap> LieAlgebraIdentification( L ).name;
+"L4_8( GF(2^2) )"
+
 #
 gap> STOP_TEST("misc.tst");
