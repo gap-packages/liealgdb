@@ -107,6 +107,12 @@ gap> SetEntrySCTable( T, 3, 4, [ Z(2)^0, 4 ] );
 gap> L := LieAlgebraByStructureConstants( GF(4), T );;
 gap> LieAlgebraIdentification( L ).name;
 "L4_8( GF(2^2) )"
+gap> T := EmptySCTable( 4, Zero(GF(4)), "antisymmetric" );;
+gap> SetEntrySCTable( T, 1, 3, [ Z(4), 1 ] );
+gap> SetEntrySCTable( T, 2, 3, [ Z(4), 2 ] );
+gap> L := LieAlgebraByStructureConstants( GF(4), T );;
+gap> LieAlgebraIdentification( L ).name;
+"L4_3( GF(2^2), 0*Z(2) )"
 
 #
 gap> STOP_TEST("misc.tst");
