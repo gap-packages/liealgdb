@@ -1,12 +1,12 @@
 DeclareAttribute( "LieAlgebraIdentification", IsLieAlgebra );
 
-DeclareOperation( "AllSolvableLieAlgebras", 
+DeclareOperation( "AllSolvableLieAlgebras",
                            [ IsField and IsFinite, IsPosInt ] );
 
-DeclareOperation( "SolvableLieAlgebra", 
+DeclareOperation( "SolvableLieAlgebra",
                            [ IsField, IsList ] );
 
-DeclareOperation( "NilpotentLieAlgebra", 
+DeclareOperation( "NilpotentLieAlgebra",
                            [ IsField, IsList ] );
 
 DeclareCategory( "IsLieAlgDBCollection_Solvable", IsLieAlgDBCollection );
