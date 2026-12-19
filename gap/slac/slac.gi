@@ -1603,15 +1603,7 @@ LieAlgDBHelper.solv_type:= function( L )
                        y4:= (x3+x4)/(2*One(F));
                        return LieAlgDBHelper.isomN( L, y1, y2, y3, y4 );
                     else
-                      name:= "L4_10( ";
-                      Append( name, LieAlgDBField2String( F ) );
-                      Append( name, ", " );
-                      Append( name, String( Zero(F) ) );
-                      Append( name, " )" );
-                      K:= SolvableLieAlgebra( F, [4,10, Zero(F) ] );
-                      f:= AlgebraHomomorphismByImages(K,L,Basis(K),
-                                                           [x2,x1,x3,x4]);
-                      return rec( name:= [ name, [Zero(F)] ], isom:= f );
+                       return LieAlgDBHelper.isomM10( L, x2, x1, x3, x4, Zero(F) );
                     fi;
                  fi;
               fi;
