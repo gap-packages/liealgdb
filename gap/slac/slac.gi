@@ -1298,7 +1298,7 @@ LieAlgDBHelper.solv_type:= function( L )
                if not is_diag then break; fi;
                for j in [1..3] do
                    if not is_diag then break; fi;
-                   if i <> j and mat[i][j] <> Zero(F) then
+                   if i <> j and mat[i,j] <> Zero(F) then
                       is_diag:= false;
                    fi;
                od;
@@ -1546,15 +1546,15 @@ LieAlgDBHelper.solv_type:= function( L )
         elif num = '2' then
 
            D:= TransposedMat( mat );
-           x4:= x4+D[1][3]*x1+D[2][3]*x2-D[2][2]*x3;
+           x4:= x4+D[1,3]*x1+D[2,3]*x2-D[2,2]*x3;
            mat:= List( [x1,x2,x3], x -> Coefficients( b, x4*x ) );
            D:= TransposedMat( mat );
 
-           if D[1][1] <> Zero(F) then
-              x4:= x4/D[1][1];
-              D:= D/D[1][1];
-              w:= D[1][2];
-              v:= D[2][1];
+           if D[1,1] <> Zero(F) then
+              x4:= x4/D[1,1];
+              D:= D/D[1,1];
+              w:= D[1,2];
+              v:= D[2,1];
 
               if w <> Zero(F) then
                  x1:= w*x1;
@@ -1583,9 +1583,9 @@ LieAlgDBHelper.solv_type:= function( L )
               fi;
            else
 
-              if D[2][1] <> Zero(F) then
-                 x4:= x4/D[2][1];
-                 a:= D[1][2]/D[2][1];
+              if D[2,1] <> Zero(F) then
+                 x4:= x4/D[2,1];
+                 a:= D[1,2]/D[2,1];
                  if Characteristic(F) <> 2 then
                     a:= a - (1/4)*One(F);
                     return LieAlgDBHelper.isomM9( L, x1/(4*One(F))+x2/(2*One(F)),
@@ -1594,8 +1594,8 @@ LieAlgDBHelper.solv_type:= function( L )
                     return LieAlgDBHelper.isomM10( L, x1, x2, x3, x4, a );
                  fi;
               else
-                 if D[1][2] <> Zero(F) then
-                    x4:= x4/D[1][2];
+                 if D[1,2] <> Zero(F) then
+                    x4:= x4/D[1,2];
                     if Characteristic(F) <> 2 then
                        y1:= (x1+x2)/(2*One(F));
                        y2:= x2;
@@ -1621,19 +1621,19 @@ LieAlgDBHelper.solv_type:= function( L )
            D:= TransposedMat( mat );
            a:= id.parameters[1];
            if a <> Zero(F) then
-              x4:= x4-(D[1][3]/a-D[2][3])*x1+D[1][3]/a*x2-D[2][1]*x3;
-              x4:= x4/D[1][1];
+              x4:= x4-(D[1,3]/a-D[2,3])*x1+D[1,3]/a*x2-D[2,1]*x3;
+              x4:= x4/D[1,1];
               return LieAlgDBHelper.isomM9( L, x2, x1, x4, x3, a );
            else
 
-              x4:= x4+D[2][3]*x1-D[2][1]*x3;
+              x4:= x4+D[2,3]*x1-D[2,1]*x3;
               mat:= List( [x1,x2,x3], x -> Coefficients( b, x4*x ) );
               D:= TransposedMat( mat );
-              if D[1][3] = Zero(F) then
-                 x4:= x4/D[1][1];
+              if D[1,3] = Zero(F) then
+                 x4:= x4/D[1,1];
                  return LieAlgDBHelper.isomM9( L, x2, x1, x4, x3, a );
-              elif D[1][1] = Zero(F) then
-                 x4:= x4/D[1][3];
+              elif D[1,1] = Zero(F) then
+                 x4:= x4/D[1,3];
                  name:= "L4_6( ";
                  Append( name, LieAlgDBField2String( F ) );
                  Append( name, ", " );
@@ -1646,8 +1646,8 @@ LieAlgDBHelper.solv_type:= function( L )
                                                       [-x4,x1,x2,x3]);
                  return rec( name:= [ name, [Zero(F),Zero(F)] ], isom:= f );
               else
-                 x4:= x4/D[1][1];
-                 x3:= -D[1][3]/D[1][1]*x1+x3;
+                 x4:= x4/D[1,1];
+                 x3:= -D[1,3]/D[1,1]*x1+x3;
                  return LieAlgDBHelper.isomM9( L, x2, x1, x4, x3, a );
               fi;
            fi;
@@ -1656,23 +1656,23 @@ LieAlgDBHelper.solv_type:= function( L )
            D:= TransposedMat( mat );
            a:= id.parameters[1];
            if a <> Zero(F) and Characteristic(F) <> 2 then
-              x4:= x4+D[2][3]*x1+D[1][3]/a*x2-D[2][1]*x3;
-              x4:= x4/D[1][1];
+              x4:= x4+D[2,3]*x1+D[1,3]/a*x2-D[2,1]*x3;
+              x4:= x4/D[1,1];
               return LieAlgDBHelper.isomM9( L, x1/(4*One(F))+x2/(2*One(F)), x1/(2*One(F)),
                                 x4, x3+x4/(2*One(F)), a-(1/4*One(F)) );
            elif a <> Zero(F) and Characteristic(F) = 2 then
 
-              x4:= x4+D[2][3]*x1+D[1][3]/a*x2-D[2][1]*x3;
-              if D[3][3] = Zero(F) then
-                 x4:= x4/D[1][1];
+              x4:= x4+D[2,3]*x1+D[1,3]/a*x2-D[2,1]*x3;
+              if D[3,3] = Zero(F) then
+                 x4:= x4/D[1,1];
                  return LieAlgDBHelper.isomM10( L, x1, x2, x4, x3, a );
-              elif D[1][1] <> Zero(F) then
-                 x4:= x4/D[1][1];
-                 b:= One(F) + D[3][3]/D[1][1];
+              elif D[1,1] <> Zero(F) then
+                 x4:= x4/D[1,1];
+                 b:= One(F) + D[3,3]/D[1,1];
                  return LieAlgDBHelper.isomM11( L, x1, x2, x3, x4, a, b );
               else
                  if a <> One(F) then
-                    x4:= x4/D[3][3];
+                    x4:= x4/D[3,3];
                     y1:= (a*x1+x2)/(a+One(F));
                     y2:= a*(x1+x2)/(a+One(F));
                     y3:= x3;
@@ -1683,9 +1683,9 @@ LieAlgDBHelper.solv_type:= function( L )
                  fi;
               fi;
            else
-              x4:= x4+D[2][3]*x1-D[2][1]*x3;
-              if D[1][3]=Zero(F) and D[3][1]=Zero(F) and D[1][1]=D[3][3] then
-                 x4:= x4/D[1][1];
+              x4:= x4+D[2,3]*x1-D[2,1]*x3;
+              if D[1,3]=Zero(F) and D[3,1]=Zero(F) and D[1,1]=D[3,3] then
+                 x4:= x4/D[1,1];
                  name:= "L4_12( ";
                  Append( name, LieAlgDBField2String( F ) );
                  Append( name, " )" );
@@ -1695,11 +1695,11 @@ LieAlgDBHelper.solv_type:= function( L )
                  return rec( name:= [ name, [] ], isom:= f );
               else
 
-                 if D[3][3] <> Zero(F) then
-                    u1:= D[1][1];
-                    u3:= D[3][1];
-                    v1:= D[1][3];
-                    v3:= D[3][3];
+                 if D[3,3] <> Zero(F) then
+                    u1:= D[1,1];
+                    u3:= D[3,1];
+                    v1:= D[1,3];
+                    v3:= D[3,3];
                     if v1 <> Zero(F) then
                        x1:= x1+(v3/v1)*x3;
                     elif u3 <> Zero(F) then
@@ -1721,9 +1721,9 @@ LieAlgDBHelper.solv_type:= function( L )
                     c3:= Coefficients( b, x4*x3 );
                     mat:= [ c1, c2, c3 ];
                     D:= TransposedMat( mat );
-                 fi; # now D[3][3] is zero...
+                 fi; # now D[3,3] is zero...
 
-                 u1:= D[1][1]; u3:= D[3][1]; v1:= D[1][3];
+                 u1:= D[1,1]; u3:= D[3,1]; v1:= D[1,3];
                  if u1 <> Zero(F) and v1 <> Zero(F) then
                     x4:= x4/u1;
                     x1:= (1/u1)*x1;
@@ -2159,17 +2159,17 @@ LieAlgDBHelper.class_dim_5:= function( K )
        if IsZero( a ) then
           # c is non zero
           m:= IdentityMat( 4, F );
-          m[2][1]:= 1;
+          m[2,1]:= 1;
           mat:= m;
           a:= c; b:= b+d;
        fi;
 
        m:= IdentityMat( 4, F );
-       m[1][1]:= 1/a;
-       m[1][2]:= -c;
-       m[2][2]:= a;
-       m[4][4]:= 1/( a*d-b*c );
-       m[3][4]:= -m[4][4]*b/a;
+       m[1,1]:= 1/a;
+       m[1,2]:= -c;
+       m[2,2]:= a;
+       m[4,4]:= 1/( a*d-b*c );
+       m[3,4]:= -m[4,4]*b/a;
        mat:= mat*m;
 
        mat:= TransposedMat( mat );
@@ -2320,8 +2320,8 @@ LieAlgDBHelper.class_dim_5:= function( K )
        SetEntrySCTable( T, 2, 3, [1,5] );
        N:= LieAlgebraByStructureConstants( F, T );
 
-       c1:= mt[1][1]*coc21( bM[1],bM[2] )+mt[2][1]*coc22( bM[1],bM[2] );
-       c2:= mt[1][2]*coc21( bM[1],bM[2] )+mt[2][2]*coc22( bM[1],bM[2] );
+       c1:= mt[1,1]*coc21( bM[1],bM[2] )+mt[2,1]*coc22( bM[1],bM[2] );
+       c2:= mt[1,2]*coc21( bM[1],bM[2] )+mt[2,2]*coc22( bM[1],bM[2] );
 
        imgs:= [ ];
        for x in Basis( K ) do
@@ -2538,8 +2538,8 @@ LieAlgDBHelper.class_dim_6:= function( K )
        a:= coc21( bM[1],bM[3] ); d:= coc21( bM[2],bM[3] );
 
        m:= LieAlgDBHelper.comp_mat( a, d, One( F ) );
-       v1:= m[1][1]*bM[1]+m[1][2]*bM[2];
-       v2:= m[2][1]*bM[1]+m[2][2]*bM[2];
+       v1:= m[1,1]*bM[1]+m[1,2]*bM[2];
+       v2:= m[2,1]*bM[1]+m[2,2]*bM[2];
        bM[1]:= v1; bM[2]:= v2;
 
        b:= coc21( bM[1],bM[4] ); c:= coc21( bM[1],bM[5] );
@@ -2551,8 +2551,8 @@ LieAlgDBHelper.class_dim_6:= function( K )
 
        if not ( IsZero( e ) and IsZero( f ) ) then
           m:= LieAlgDBHelper.comp_mat( e, f, 1/g );
-          v1:= m[1][1]*bM[4]+m[1][2]*bM[5];
-          v2:= m[2][1]*bM[4]+m[2][2]*bM[5];
+          v1:= m[1,1]*bM[4]+m[1,2]*bM[5];
+          v2:= m[2,1]*bM[4]+m[2,2]*bM[5];
           bM[4]:= v1; bM[5]:= v2;
 
           T:= EmptySCTable( 6, Zero( F ), "antisymmetric" );
@@ -4130,8 +4130,8 @@ LieAlgDBHelper.class_dim_6:= function( K )
 
           m:= LieAlgDBHelper.comp_mat( b, d, One( F ) );
           store:= bM[1];
-          bM[1]:= m[1][1]*bM[1]+m[1][2]*bM[2];
-          bM[2]:= m[2][1]*store+m[2][2]*bM[2];
+          bM[1]:= m[1,1]*bM[1]+m[1,2]*bM[2];
+          bM[2]:= m[2,1]*store+m[2,2]*bM[2];
        fi;
 
        s13:= coc21( bM[1],bM[3] );
@@ -4897,8 +4897,8 @@ LieAlgDBHelper.class_dim_6:= function( K )
        d:= coc22( bM[2],bM[3] );
        m:= [[a,b],[c,d]]^-1;
 
-       r:= m[1][1]; t:= m[1][2];
-       u:= m[2][1]; v:= m[2][2];
+       r:= m[1,1]; t:= m[1,2];
+       u:= m[2,1]; v:= m[2,2];
 
        cc:= coc21;
        f1:= coc22;
@@ -4945,15 +4945,15 @@ LieAlgDBHelper.class_dim_6:= function( K )
 
        bM:= Basis( M );
        m:= [ [], [], [] ];
-       m[1][1]:= coc21( bM[1],bM[2] );
-       m[1][2]:= coc21( bM[1],bM[3] );
-       m[1][3]:= coc21( bM[2],bM[3] );
-       m[2][1]:= coc22( bM[1],bM[2] );
-       m[2][2]:= coc22( bM[1],bM[3] );
-       m[2][3]:= coc22( bM[2],bM[3] );
-       m[3][1]:= coc23( bM[1],bM[2] );
-       m[3][2]:= coc23( bM[1],bM[3] );
-       m[3][3]:= coc23( bM[2],bM[3] );
+       m[1,1]:= coc21( bM[1],bM[2] );
+       m[1,2]:= coc21( bM[1],bM[3] );
+       m[1,3]:= coc21( bM[2],bM[3] );
+       m[2,1]:= coc22( bM[1],bM[2] );
+       m[2,2]:= coc22( bM[1],bM[3] );
+       m[2,3]:= coc22( bM[2],bM[3] );
+       m[3,1]:= coc23( bM[1],bM[2] );
+       m[3,2]:= coc23( bM[1],bM[3] );
+       m[3,3]:= coc23( bM[2],bM[3] );
 
        m:= m^-1;
 
