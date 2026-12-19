@@ -15,22 +15,17 @@ InstallMethod( PrintObj,
         "for LieAlgDBCollections",
         [ IsLieAlgDBCollection ],
         function( R )
-    Print( "All", R!.type, "LieAlgebras( ", 
-           LieAlgDBField2String( R!.field ), ", ", 
+    Print( "All", R!.type, "LieAlgebras( ",
+           LieAlgDBField2String( R!.field ), ", ",
            String( R!.dim ), " )");
 end );
-    
+
 
 InstallMethod( ViewObj,
         "for LieAlgDBCollections",
         [ IsLieAlgDBCollection ],
         function( R )
-    Print( "<Collection of ", LowercaseString( R!.type ), 
-           " Lie algebras with dimension ", String( R!.dim ), 
+    Print( "<Collection of ", LowercaseString( R!.type ),
+           " Lie algebras with dimension ", String( R!.dim ),
            " over ", LieAlgDBField2String( R!.field ), ">" );
 end );
-    
-    
-
-
-      

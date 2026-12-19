@@ -1,7 +1,7 @@
-DeclareOperation( "NonSolvableLieAlgebra", 
+DeclareOperation( "NonSolvableLieAlgebra",
                   [ IsField and IsFinite, IsList ] );
 
-DeclareOperation( "AllSimpleLieAlgebras", 
+DeclareOperation( "AllSimpleLieAlgebras",
                   [ IsField and IsFinite, IsPosInt ] );
 
 DeclareCategory( "IsLieAlgDBCollection_NonSolvable", IsLieAlgDBCollection );
@@ -11,11 +11,10 @@ DeclareRepresentation( "IsLieAlgDBParListIteratorDimension6Characteristic3CompRe
 
 DeclareGlobalFunction( "LieAlgDBParListIteratorDimension6Characteristic3" );
 
-DeclareOperation( "AllNonSolvableLieAlgebras", 
+DeclareOperation( "AllNonSolvableLieAlgebras",
                   [ IsField and IsFinite, IsPosInt ] );
 
 DeclareGlobalFunction( "ExtensionOfsl2BySoluble" );
 DeclareGlobalFunction( "ExtensionOfW121BySoluble" );
 DeclareGlobalFunction( "ExtensionOfW12ByAbelian" );
 DeclareGlobalFunction( "ExtensionOfsl2ByV2a" );
-
