@@ -70,5 +70,14 @@ true
 gap> NrNilpotentLieAlgebras(F, 6) = Number(AllNilpotentLieAlgebras(F, 6));
 true
 
+# L4_10 is isomorphic to L4_13 over finite fields of characteristic 2
+gap> T := EmptySCTable( 4, Zero(GF(2)), "antisymmetric" );;
+gap> SetEntrySCTable( T, 1, 3, [ Z(2)^0, 1 ] );
+gap> SetEntrySCTable( T, 2, 3, [ Z(2)^0, 2 ] );
+gap> SetEntrySCTable( T, 2, 4, [ Z(2)^0, 1 ] );
+gap> L := LieAlgebraByStructureConstants( GF(2), T );;
+gap> LieAlgebraIdentification( L ).name;
+"L4_13( GF(2), 0*Z(2) )"
+
 #
 gap> STOP_TEST("misc.tst");
