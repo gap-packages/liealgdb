@@ -1671,6 +1671,7 @@ LieAlgDBHelper.solv_type:= function( L )
                     y4:= x3+(a+1)*x4;
                     return LieAlgDBHelper.isomM11( L, y1, y2, y3, y4, a, a );
                  else
+                    x4:= x4/D[3,3];
                     return LieAlgDBHelper.isomM11( L, x2, x1, x3, x4, One(F), Zero(F) );
                  fi;
               fi;
