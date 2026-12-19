@@ -70,6 +70,18 @@ true
 gap> NrNilpotentLieAlgebras(F, 6) = Number(AllNilpotentLieAlgebras(F, 6));
 true
 
+# L4_11 with a multiple of the generator in the list
+gap> T := EmptySCTable( 4, Zero(GF(4)), "antisymmetric" );;
+gap> SetEntrySCTable( T, 1, 3, [ Z(2)^0, 2 ] );
+gap> SetEntrySCTable( T, 2, 3, [ Z(2)^0, 1 ] );
+gap> SetEntrySCTable( T, 2, 4, [ Z(4), 2 ] );
+gap> SetEntrySCTable( T, 3, 4, [ Z(4), 3 ] );
+gap> L := LieAlgebraByStructureConstants( GF(4), T );;
+gap> LieAlgebraIdentification( L ).name;
+"L4_11( GF(2^2), Z(2)^0, 0*Z(2) )"
+gap> IsBijective( LieAlgebraIdentification( L ).isomorphism );
+true
+
 # a direct sum of two non-abelian ideals of dimension 2
 gap> T := EmptySCTable( 4, Zero(GF(2)), "antisymmetric" );;
 gap> SetEntrySCTable( T, 1, 2, [ Z(2)^0, 2 ] );
