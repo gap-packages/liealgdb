@@ -417,8 +417,10 @@ a capital N if it is a nilpotent Lie algebra of dimension 5 or 6. A name like
 the Lie algebra with number 24 in the list of 6-dimensional nilpotent Lie algebras.
 Furthermore the field is given and the value of the parameters (if there are any). </Item>
 <Item><A>parameters</A> This contains the parameters that appear in the name of the algebra.</Item>
-<Item><A>isomorphism</A> This is an isomorphism of the input Lie algebra to the Lie algebra
-from the classification with the given name.</Item>
+<Item><A>isomorphism</A> This is an isomorphism between the input Lie algebra and the Lie
+algebra from the classification with the given name. If <A>L</A> has dimension 2, 3, or 4, then
+it maps the Lie algebra from the classification to <A>L</A>. If <A>L</A> has dimension 5 or 6,
+then it maps <A>L</A> to the Lie algebra from the classification.</Item>
 </List>
 <Example><![CDATA[
 gap> L:= SolvableLieAlgebra( Rationals, [4,14,3] );
