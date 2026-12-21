@@ -24,7 +24,7 @@ SetPackageInfo( rec(
                          "Via Ospedale 72\n",
                          "Italy" ]),
       Place         := "Cagliari",
-      Institution   := "Universita' di Cagliari"
+      Institution   := "Università di Cagliari"
 
     ),
 
@@ -40,7 +40,7 @@ SetPackageInfo( rec(
                          "Via Sommarive 14\n",
                          "Italy" ]),
       Place         := "Trento",
-      Institution   := "Universita' di Trento"
+      Institution   := "Università di Trento"
     ),
 
     rec(
@@ -115,7 +115,7 @@ families of Lie algebras:
 <List>
 <Item> non-solvable Lie algebras over finite fields up to dimension 6;
 </Item>
-<Item> nilpotent Lie algebras of dimension up to 9 over <A>GF(2)</A>, of dimension
+<Item> nilpotent Lie algebras of dimension up to 9 over <A>GF(2)</A> and of dimension
 up to 7 over <A>GF(3)</A> or <A>GF(5)</A>;</Item>
 <Item> simple Lie algebras of dimensions between 7 and 9 over <A>GF(2)</A>;
 </Item>
@@ -136,7 +136,7 @@ or (at your option) any later version.
 """,
           Acknowledgements := """
 We are grateful to Andrea Caranti, Marco Costantini, Bettina Eick,
-Helmut Strade, Michael Vaughan-Lee. Without
+Helmut Strade, and Michael Vaughan-Lee. Without
 their help, interest, and encouragement, this package would not have been
 made. We also acknowledge the effort of the referees to improve the
 implementation and the documentation.<P/>

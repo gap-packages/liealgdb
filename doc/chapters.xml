@@ -17,7 +17,7 @@ The package contains the following classifications:
 <List>
 <Item> non-solvable Lie algebras over finite fields up to dimension 6 (from <Cite Key="Strade"/>);
 </Item>
-<Item> nilpotent Lie algebras of dimension up to 9 over <A>GF(2)</A>, of dimension
+<Item> nilpotent Lie algebras of dimension up to 9 over <A>GF(2)</A> and of dimension
 up to 7 over <A>GF(3)</A> or <A>GF(5)</A> (from <Cite Key="sch"/>);</Item>
 <Item> simple Lie algebras of dimensions between 7 and 9 over <A>GF(2)</A> (from <Cite Key="VL"/>);
 </Item>

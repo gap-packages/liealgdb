@@ -10,7 +10,7 @@ InstallMethod( AllNonSolvableLieAlgebras,
     # Construct the family of element objects of our ring.
 
     if not ( IsField( F ) and IsFinite( F ) and dim in [ 1, 2, 3, 4, 5, 6 ]) then
-        Error( "Non-solvable Lie algebras are only included over finite  fields and dimension at most 6." );
+        Error( "Non-solvable Lie algebras are only included over finite fields and dimension at most 6." );
     fi;
 
     if dim in [1,2] then return []; fi;

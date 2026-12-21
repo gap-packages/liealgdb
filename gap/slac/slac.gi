@@ -3483,7 +3483,7 @@ LieAlgDBHelper.class_dim_6:= function( K )
              od;
              return rec( type:= [ 6, 20 ], f:= LieAlgDBHelper.liealg_hom( K, N, Basis( K ), imgs ) );
 
-          else # i.d., d= f= 0 and char 2
+          else # i.e., d= f= 0 and char 2
 
              # make e= 1:
              bM[1]:= bM[1]/e; bM[4]:= bM[4]/e; bM[5]:= bM[5]/e;
@@ -4002,7 +4002,7 @@ LieAlgDBHelper.class_dim_6:= function( K )
              fi;
           fi;
 
-       else # i.e, a= 0, which means that b= c= d= 0
+       else # i.e., a= 0, which means that b= c= d= 0
 
           # make e= 1:
           e:= coc22( bM[3],bM[4] );
@@ -5027,7 +5027,7 @@ InstallMethod( LieAlgebraIdentification, "for a Lie algebra",
        if not IsLieNilpotent(L) then Error("<L> has to be a nilpotent Lie algebra"); fi;
        r:= LieAlgDBHelper.nilp_type(L);
     else
-       Error("the dimension has to satisfy 2<= dim <= 6");
+       Error("the dimension has to satisfy 2 <= dim <= 6");
     fi;
     return rec( name:= r.name[1], parameters:= r.name[2], isomorphism:= r.isom );
 
