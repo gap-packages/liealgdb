@@ -1,5 +1,21 @@
 This file describes changes in the liealgdb package.
 
+## unreleased
+
+  - Require GAP 4.12 or newer
+  - Fix several bugs in `LieAlgebraIdentification` for solvable Lie
+    algebras, depending on the field and the basis: `L4_8` was identified
+    as `L4_9`, and `L4_13` with parameter 0 as `L4_10`; the isomorphism for
+    `L4_9` and `L4_11` could be `fail` or not a homomorphism; and errors
+    were raised for some bases of `L4_8` and, since GAP 4.12, for some
+    algebras over non-prime fields
+  - Document that for solvable Lie algebras, the isomorphism returned by
+    `LieAlgebraIdentification` goes from the Lie algebra in the
+    classification to the input
+  - Fix typos, grammar and outdated citations in the manual, and the
+    description of a 6-dimensional non-solvable Lie algebra over fields
+    of odd characteristic
+
 ## 2.3.1 (2026-08-08)
 
   - Fix printing of Lie algebra collections in a GAP where GAPDoc is not
@@ -20,7 +36,7 @@ This file describes changes in the liealgdb package.
 
 ## 2.2 (2018-04-09)
 
-  - Clarify that package is licensed under GPL 2 or later
+  - Clarify that the package is licensed under GPL 2 or later
   - Move package to GitHub
   - Set the GAP team as new package maintainer
   - Use AutoDoc to build the manual
