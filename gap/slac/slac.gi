@@ -1121,7 +1121,9 @@ LieAlgDBHelper.solv_type:= function( L )
         fi;
 
         c1:= Coefficients( b, x2*x1 );
-        x2:= x2/c1[1];
+        # In GAP >= 4.12, x2/c1[1] raises an error if the coefficient vector of
+        # x2 is compressed over a subfield of F that does not contain c1[1].
+        x2:= c1[1]^-1*x2;
         name:= "L2_2( ";
         Append( name, LieAlgDBField2String( F ) );
         Append( name, " )" );
@@ -1162,7 +1164,8 @@ LieAlgDBHelper.solv_type:= function( L )
         c2:= Coefficients( b, x3*x2 );
 
         if c1[1] = c2[2] and c1[2] = Zero(F) and c2[1] = Zero(F) then
-           x3:= x3/c1[1];
+           # not x3/c1[1], see the case n = 2
+           x3:= c1[1]^-1*x3;
            name:= "L3_2( ";
            Append( name, LieAlgDBField2String( F ) );
            Append( name, " )" );
@@ -1187,8 +1190,9 @@ LieAlgDBHelper.solv_type:= function( L )
         c2:= Coefficients( b, x3*x2 );
 
         if c2[2] <> Zero(F) then
-           x2:= x2/c2[2];
-           x3:= x3/c2[2];
+           # not x2/c2[2] and x3/c2[2], see the case n = 2
+           x2:= c2[2]^-1*x2;
+           x3:= c2[2]^-1*x3;
            par:= c2[1]/(c2[2]^2);
            name:= "L3_3( ";
            Append( name, LieAlgDBField2String( F ) );
