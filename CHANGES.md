@@ -1,6 +1,6 @@
 This file describes changes in the liealgdb package.
 
-## unreleased
+## 2.4.0 (2026-12-21)
 
   - Require GAP 4.12 or newer
   - Fix several bugs in `LieAlgebraIdentification` for solvable Lie
