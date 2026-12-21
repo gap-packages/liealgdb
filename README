@@ -6,7 +6,7 @@ algebras.  In  the mathematics literature many  classifications of Lie
 algebras  of  various types  have  been  published  (we refer  to  the
 bibliography of the manual for a few examples).  However, working with
 these  classifications from paper  is not  always easy.   This package
-aims at making a few classifications of small dimensional Lie algebras
+aims at making a few classifications of small-dimensional Lie algebras
 that  have  appeared  in   recent  years  more  accessible.  For  each
 classification  that  is  contained  in  the  package,  functions  are
 provided that  construct Lie algebras from  that classification inside
@@ -66,5 +66,5 @@ the archive file and that's it!
 If you encounter problems, please report them via our issue tracker:
   <https://github.com/gap-packages/liealgdb/issues>
 
-When sending a bug report, please to to include enough information so
+When sending a bug report, please include enough information so
 that we can reproduce the problem.

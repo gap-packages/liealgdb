@@ -298,7 +298,7 @@ InstallMethod( NonSolvableLieAlgebra,
                 Error( "More than one Lie algebra exists. Give a second parameter." );
             fi;
             if pos = 1 then
-                # Der( W(1;2)^{(1)}. Basis {d,x1d,x2d,x3d,dd}
+                # Der(W(1;2)^{(1)}). Basis {d,x1d,x2d,x3d,dd}
 
                 T := EmptySCTable( 5, Zero(F), "antisymmetric" );
                 SetEntrySCTable( T, 1, 2, [1,1] );
@@ -525,7 +525,7 @@ InstallMethod( NonSolvableLieAlgebra,
                     # if arg[3] = 1 then
                     # Der(W(1;2)^{(1)}) + F. Basis {d,x1d,x2d,x3d,dd,z}
                     # otherwise
-                    # Der( W(1;2)^{(1)} semidirect F. Basis {d,x1d,x2d,x3d,dd,u}
+                    # Der(W(1;2)^{(1)}) semidirect F. Basis {d,x1d,x2d,x3d,dd,u}
                     T:= EmptySCTable( 6, Zero(F), "antisymmetric" );
                     SetEntrySCTable( T, 1, 2, [1,1] );
                     SetEntrySCTable( T, 1, 3, [1,2] );
@@ -561,7 +561,7 @@ InstallMethod( NonSolvableLieAlgebra,
                 elif pos = 5 then
 
                     # W(1,2) semidirect non-abelian
-                    # two lie algebras
+                    # two Lie algebras
 
                     # 1st Lie algebra. W(1;2) + non-abelian
 
@@ -853,7 +853,7 @@ InstallMethod( NonSolvableLieAlgebra,
 
                     elif pos = 12 and Characteristic( F ) = 3 then
 
-                        # The two lie algebras from Theorem 5.4
+                        # The two Lie algebras from Theorem 5.4
 
                         T:= EmptySCTable( 6, Zero(F), "antisymmetric" );
                         SetEntrySCTable( T, 2, 1, [-1,1,1,5] );
