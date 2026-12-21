@@ -15,6 +15,8 @@ This file describes changes in the liealgdb package.
   - Fix typos, grammar and outdated citations in the manual, and the
     description of a 6-dimensional non-solvable Lie algebra over fields
     of odd characteristic
+  - Cite the corrigendum to the paper on 6-dimensional nilpotent Lie
+    algebras in the manual
 
 ## 2.3.1 (2026-08-08)
 
