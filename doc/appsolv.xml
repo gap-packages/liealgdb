@@ -5,7 +5,8 @@ In this section we list the multiplication tables of the nilpotent and
 solvable Lie algebras contained in the package. Some parametric classes
 contain isomorphic Lie algebras, for different values of the parameters.
 For exact descriptions of these isomorphisms we refer to <Cite Key="wdg05"/>,
-<Cite Key="wdg07"/> and <Cite Key="cdgs10"/>.
+<Cite Key="wdg07"/>, and <Cite Key="cdgs10"/> with its corrigendum
+<Cite Key="cdgs20"/>.
 
 In dimension 2 there are just two classes of solvable Lie algebras:
 <List>
