@@ -1208,7 +1208,7 @@ LieAlgDBHelper.solv_type:= function( L )
         if HasIsFinite(F) and IsFinite(F) and not par in [Zero(F),One(F)] then
            if Characteristic(F) = 2 then
               f:= Inverse( FrobeniusAutomorphism( F ) );
-              a:= Image( f, par );
+              a:= Image( f, 1/par );
               x2:= a*x2;
               x3:= a*x3;
               par:= a^2*par;

@@ -130,5 +130,62 @@ gap> L := LieAlgebraByStructureConstants( GF(4), T );;
 gap> LieAlgebraIdentification( L ).name;
 "L4_3( GF(2^2), 0*Z(2) )"
 
+# over finite fields of characteristic 2, these algebras are isomorphic for all a <> 0
+gap> for a in [ Z(2)^0, Z(4), Z(4)^2 ] do
+>      for pars in [ [ 3, 4, a ], [ 4, 11, a, 0*a ] ] do
+>        Print( LieAlgebraIdentification( SolvableLieAlgebra( GF(4), pars ) ).name, "\n" );
+>      od;
+>    od;
+L3_4( GF(2^2), Z(2)^0 )
+L4_11( GF(2^2), Z(2)^0, 0*Z(2) )
+L3_4( GF(2^2), Z(2)^0 )
+L4_11( GF(2^2), Z(2)^0, 0*Z(2) )
+L3_4( GF(2^2), Z(2)^0 )
+L4_11( GF(2^2), Z(2)^0, 0*Z(2) )
+
+# over finite fields, the name and the parameters do not depend on the basis
+gap> RandomCopy := function( K )
+>      local F, n, B, T, i, j, c;
+>      F := LeftActingDomain( K );
+>      n := Dimension( K );
+>      B := Basis( K, List( RandomInvertibleMat( n, F ),
+>                           row -> LinearCombination( Basis( K ), row ) ) );
+>      T := EmptySCTable( n, Zero( F ), "antisymmetric" );
+>      for i in [ 1 .. n ] do
+>        for j in [ i + 1 .. n ] do
+>          c := Coefficients( B, B[i] * B[j] );
+>          SetEntrySCTable( T, i, j, Concatenation( TransposedMat( [ c, [ 1 .. n ] ] ) ) );
+>        od;
+>      od;
+>      return LieAlgebraByStructureConstants( F, T );
+>    end;;
+gap> CheckIdentification := function( K )
+>      local pars, name, L, id, f, B;
+>      pars := K!.arg{[ 3 .. Length( K!.arg ) ]};
+>      name := Concatenation( "L", String( K!.arg[1] ), "_", String( K!.arg[2] ), "( ",
+>                  JoinStringsWithSeparator( Concatenation(
+>                      [ LieAlgDBField2String( LeftActingDomain( K ) ) ], pars ), ", " ),
+>                  " )" );
+>      L := RandomCopy( K );
+>      id := LieAlgebraIdentification( L );
+>      f := id.isomorphism;
+>      B := Basis( Source( f ) );
+>      return id.name = name
+>             and id.parameters = pars
+>             and StructureConstantsTable( B ) = StructureConstantsTable( Basis( K ) )
+>             and IsIdenticalObj( Range( f ), L )
+>             and IsBijective( f )
+>             and ForAll( B, x -> ForAll( B, y -> ( x * y )^f = x^f * y^f ) );
+>    end;;
+gap> for q in [ 2, 3, 4, 5, 8 ] do
+>      for n in [ 2, 3, 4 ] do
+>        for K in AllSolvableLieAlgebras( GF(q), n ) do
+>          if not ForAll( [ 1 .. 3 ], i -> CheckIdentification( K ) ) then
+>            Print( GF(q), " ", K!.arg, "\n" );
+>          fi;
+>        od;
+>      od;
+>    od;
+
 #
 gap> STOP_TEST("misc.tst");
