@@ -80,6 +80,15 @@ Error, T^3+T^2-xi has no root in F for xi = Z(3)^0
 gap> NonSolvableLieAlgebra( GF(9), [ 6, 8, 2 ] );
 Error, T^3+T^2-xi has no root in F for xi = Z(3^2)^2
 
+# the list contains [6,8,k] for all k such that T^3+T^2-Z(q)^k has a root in GF(q)
+gap> for q in [ 3, 9, 27 ] do
+>      pars := List( AsList( AllNonSolvableLieAlgebras( GF(q), 6 ) ), L -> L!.arg );
+>      Print( List( Filtered( pars, p -> p[2] = 8 ), p -> p[3] ), "\n" );
+>    od;
+[ -1, 1 ]
+[ -1, 1, 3, 4, 5, 7 ]
+[ -1, 1, 2, 3, 5, 6, 7, 9, 11, 13, 15, 17, 18, 19, 21, 23, 25, 26 ]
+
 # polynomials that are irreducible over a subfield but split over the field
 gap> L := SolvableLieAlgebra( GF(4), [ 4, 9, Z(2)^0 ] );;
 gap> LieAlgebraIdentification( L ).name;
