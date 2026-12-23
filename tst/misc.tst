@@ -70,6 +70,16 @@ true
 gap> NrNilpotentLieAlgebras(F, 6) = Number(AllNilpotentLieAlgebras(F, 6));
 true
 
+# [6,8,k] in characteristic 3 requires a root of T^3+T^2-Z(q)^k in GF(q)
+gap> NonSolvableLieAlgebra( GF(27), [ 6, 8, 0 ] );
+sl(2,27):V(2,Z(3^3)^25)
+gap> NonSolvableLieAlgebra( GF(3), [ 6, 8, 0 ] );
+Error, T^3+T^2-xi has no root in F for xi = Z(3)^0
+gap> NonSolvableLieAlgebra( GF(9), [ 6, 8, 0 ] );
+Error, T^3+T^2-xi has no root in F for xi = Z(3)^0
+gap> NonSolvableLieAlgebra( GF(9), [ 6, 8, 2 ] );
+Error, T^3+T^2-xi has no root in F for xi = Z(3^2)^2
+
 # polynomials that are irreducible over a subfield but split over the field
 gap> L := SolvableLieAlgebra( GF(4), [ 4, 9, Z(2)^0 ] );;
 gap> LieAlgebraIdentification( L ).name;
