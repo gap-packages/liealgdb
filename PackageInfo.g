@@ -34,7 +34,7 @@ SetPackageInfo( rec(
       IsAuthor      := true,
       IsMaintainer  := false,
       Email         := "degraaf@science.unitn.it",
-      WWWHome       := "http://www.science.unitn.it/~degraaf",
+      WWWHome       := "https://degraaf.maths.unitn.it/",
       PostalAddress := Concatenation( [
                          "Dipartimento di Matematica\n",
                          "Via Sommarive 14\n",
@@ -49,7 +49,7 @@ SetPackageInfo( rec(
       IsAuthor      := true,
       IsMaintainer  := false,
       Email         := "csaba@mat.ufmg.br",
-      WWWHome       := "http://www.mat.ufmg.br/~csaba/",
+      WWWHome       := "https://schcs.github.io/WP/",
       PostalAddress := Concatenation( [
                          "Departamento de Matemática\n",
                          "Instituto de Ciências Exatas\n",
