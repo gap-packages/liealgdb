@@ -209,7 +209,7 @@ InstallMethod( NonSolvableLieAlgebra,
         0,
         function( F, arg )
 
-    local T, L, list, x, c, par, dim, pos, b, f, i, l, k, z;
+    local T, L, list, x, c, par, dim, pos, b, f, l, k, z;
 
 
 
@@ -776,12 +776,12 @@ InstallMethod( NonSolvableLieAlgebra,
                             else
                                 z := Z(Size( F ))^arg[3];
                             fi;
-                            f := Factors( x^3+x^2-z );
-                            i := 1;
-                            repeat
-                                k := CoefficientsOfUnivariatePolynomial(
-                                             f[i] )[1];
-                            until Degree( f[i] ) = 1;
+                            f := First( Factors( PolynomialRing( F ), x^3+x^2-z ),
+                                        p -> Degree( p ) = 1 );
+                            if f = fail then
+                                Error( "T^3+T^2-xi has no root in F for xi = ", z );
+                            fi;
+                            k := CoefficientsOfUnivariatePolynomial( f )[1];
                             l := k^3;
                             L := ExtensionOfsl2ByV2a( F, l );
                             L!.arg := arg;
