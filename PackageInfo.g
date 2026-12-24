@@ -7,8 +7,8 @@
 SetPackageInfo( rec(
   PackageName := "LieAlgDB",
   Subtitle := "A database of Lie algebras",
-  Version := "2.4.0",
-  Date    := "21/12/2026", # dd/mm/yyyy format
+  Version := "2.4.1",
+  Date    := "24/12/2026", # dd/mm/yyyy format
   License := "GPL-2.0-or-later",
 
   Persons := [

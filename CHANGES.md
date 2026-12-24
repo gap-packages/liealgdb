@@ -1,5 +1,15 @@
 This file describes changes in the liealgdb package.
 
+## 2.4.1 (2026-12-24)
+
+  - Fix `LieAlgebraIdentification` over GF(2^k), k > 1: isomorphic Lie
+    algebras of type `L3_4` or `L4_11` could get different names
+  - Fix `AllNonSolvableLieAlgebras( F, 6 )` omitting a Lie algebra over
+    GF(3^k), k divisible by 3, e.g. `[6,8,26]` over GF(27)
+  - Fix `NonSolvableLieAlgebra( F, [6,8,k] )` in characteristic 3 never
+    returning for some `k`; raise an error if there is no such Lie algebra
+  - Fix broken links and add DOIs to the bibliography
+
 ## 2.4.0 (2026-12-21)
 
   - Require GAP 4.12 or newer
