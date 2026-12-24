@@ -61,8 +61,10 @@ InstallMethod( NextIterator,
         fi;
     elif iter!.param{[1,2]} = [6,8] then
         x := Indeterminate( F );
-        z := First( [iter!.param[3]+1..Size( F )-1],
-                    z->not IsIrreducible( x^3+x^2-Z(Size( F ))^z ));
+        # skip z = 0, which gives the same algebra as z = Size( F )-1
+        z := First( [Maximum( iter!.param[3], 0 )+1..Size( F )-1],
+                    z->not IsIrreducible( PolynomialRing( F ),
+                                          x^3+x^2-Z(Size( F ))^z ));
         if z <> fail then
             iter!.param := [6,8,z];
         else
